@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melo Ads Site</title>
+<meta name="claude:search" content="Site de página única de um gestor de anúncios no Google, com o ângulo de saber se o anúncio deu resultado. Fundo preto com azul elétrico, tipografia Space Grotesk, título centralizado, funil de cinco etapas animado com os logos de Google Ads, Perfil da Empresa e Meta acima, botão flutuante de WhatsApp, ciclo de quatro etapas em volta do nome com cards e o print do dashboard. Tem animações ao rolar, aviso de cookies e páginas de Política de Privacidade, Política de Cookies e Termos de Uso ligadas no rodapé, com o ícone do Instagram.">
+<link rel="preload" href="assets/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/Inter.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(assets/SpaceGrotesk.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<style>
+/* VOICE site de serviço, confiante e direto, no mundo visual da logo Melo Ads
+   IDEA a tela escura de um painel de anúncios: preto, linhas finas e o azul elétrico acendendo onde há resultado
+   PICTURE o funil que desce até o contato medido, o ciclo em volta da marca e o print do dashboard
+   COLOUR preto #000, superfícies azul-noite, azul elétrico escuro #0A4BFF e claro #29A3FF, texto branco
+   TYPE Space Grotesk 600 nos títulos + Inter no texto
+   LAYOUT coluna de 1180px; hero texto + foto; seções alternando largura; no celular tudo empilha */
+:root{color-scheme:dark;--bg:#000;--bg2:#050a14;--surf:#0a1222;--line:#17233a;--ink:#fff;--mute:#a7b2c4;--blue:#0A4BFF;--blue2:#29A3FF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.6vw,62px)}
+h2{font-size:clamp(28px,3.8vw,44px)}
+h3{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.sec{padding-block:clamp(64px,9vw,120px);position:relative}
+.alt{background:linear-gradient(180deg,#000 0,var(--bg2) 160px,var(--bg2) calc(100% - 160px),#000 100%)}
+.lbl{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--blue2);margin-bottom:14px}
+.lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue2);box-shadow:0 0 10px var(--blue2)}
+.lead{font-size:18px;color:var(--mute);max-width:60ch}
+.grad{background:linear-gradient(90deg,var(--blue2),#7cc6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.72);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.nav.scr{border-bottom-color:transparent;box-shadow:0 10px 30px -10px rgba(10,75,255,.25);background:rgba(0,0,0,.9)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.logo{display:block;width:150px;height:39px;background:url(logo-melo.webp) no-repeat;background-size:150px 39px;flex:none}
+.nav nav{display:flex;gap:28px;font-size:15px}
+.nav nav a{text-decoration:none;color:#c9d2e0;position:relative;padding:6px 0}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue2);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav nav a:hover{color:#fff}.nav nav a:hover::after{transform:scaleX(1)}
+/* botões */
+.cta,.navcta{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 30px -10px var(--blue);transition:transform .25s,box-shadow .25s}
+.cta{min-height:56px;padding:0 26px;font-size:17px}
+.navcta{min-height:44px;padding:0 18px;font-size:15px}
+.cta::after,.navcta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.cta:hover,.navcta:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px var(--blue2)}
+.cta:hover::after,.navcta:hover::after{left:120%}
+.micro{font-size:14px;color:var(--mute);margin-top:12px}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+/* hero */
+.hero{overflow:hidden;padding-block:clamp(56px,8vw,110px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 80% 30%,rgba(10,75,255,.35),transparent 70%),radial-gradient(500px 360px at 10% 60%,rgba(41,163,255,.16),transparent 70%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0 0 -1px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%);opacity:.5;pointer-events:none}
+@keyframes drift{to{transform:translate(-40px,30px) scale(1.08)}}
+.hgrid{position:relative;z-index:1}
+.hcen{max-width:880px;margin:0 auto;text-align:center;padding-block:clamp(24px,5vw,60px)}
+.hcen .lbl{justify-content:center}
+.hero .lead{margin:24px auto 34px}
+.photo{position:relative;aspect-ratio:4/5;max-height:520px;width:100%;border-radius:22px;background:linear-gradient(160deg,#0b1730,#03060d);border:1px solid #1d3159;display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 80px -30px var(--blue)}
+.photo::before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 70%,var(--blue2) 80%,transparent 90%);animation:spin 8s linear infinite;opacity:.35}
+.photo::after{content:"";position:absolute;inset:1px;border-radius:21px;background:linear-gradient(160deg,#0b1730,#03060d)}
+.photo span{position:relative;z-index:1;color:#6f7f9a;font-size:14px;text-align:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* medo */
+.fear{display:grid;justify-items:center;gap:28px;max-width:820px;margin:0 auto;text-align:center}
+.fear .lbl{justify-content:center}
+.quote{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:clamp(21px,2.4vw,27px);line-height:1.35;margin:26px auto 0;max-width:30ch}
+.quote::before{content:"";display:block;width:56px;height:3px;border-radius:2px;background:var(--blue2);margin:0 auto 22px}
+.fear .body{max-width:62ch}
+.fear .body p{color:var(--mute);font-size:17px}
+.punch{color:#fff!important;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:22px!important;line-height:1.3;margin-top:10px}
+/* funil */
+.fhead{text-align:center;max-width:760px;margin:0 auto}
+.fhead .lbl{justify-content:center}
+.fun{max-width:660px;margin:48px auto 0;display:grid;justify-items:center;gap:8px}
+.stg{position:relative;width:var(--w);min-height:84px;display:grid;place-content:center;justify-items:center;gap:3px;text-align:center;padding:12px 15%;clip-path:polygon(0 0,100% 0,94.5% 100%,5.5% 100%);background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.stg::before{content:"";position:absolute;inset:1.5px;clip-path:polygon(0 0,100% 0,94.5% 100%,5.5% 100%);background:linear-gradient(180deg,#0b1a33,#050d1c);z-index:0;transition:background .4s}
+.stg:hover::before{background:linear-gradient(180deg,#10285a,#071530)}
+.stg>*{position:relative;z-index:1}
+.stg em{position:absolute;left:9%;top:50%;transform:translateY(-50%);font-style:normal;font-family:"Space Grotesk",sans-serif;font-size:14px;color:var(--blue2)}
+.stg b{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(16px,2vw,20px);letter-spacing:.06em;text-transform:uppercase;line-height:1.15}
+.stg small{font-size:14px;color:var(--mute);line-height:1.4}
+.down{margin:8px 0 4px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.fres{border:1.5px solid var(--blue2);border-radius:14px;padding:16px 30px;text-align:center;display:grid;gap:4px;background:#061226;max-width:440px;box-shadow:0 0 40px -10px var(--blue2)}
+.fres b{font-family:"Space Grotesk",sans-serif;font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+.fres small{font-size:14px;color:var(--mute)}
+.plat{margin:40px auto 0;text-align:center}
+.plat p{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:18px}
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px clamp(28px,6vw,64px)}
+.logos img{display:block;width:auto;opacity:.92;transition:opacity .3s,transform .3s}
+.logos img:hover{opacity:1;transform:translateY(-2px)}
+.lg-ads,.lg-gmb,.lg-meta{height:25px}
+.plat+.fun{margin-top:36px}/* ciclo */
+.cyc{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:56px;align-items:center;margin-top:40px}
+.ring{position:relative;aspect-ratio:1;width:100%;max-width:460px;margin:0 auto}
+.ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit{fill:none;stroke:var(--line);stroke-width:1}
+.arc{fill:none;stroke:var(--blue2);stroke-width:2.5;stroke-linecap:round}
+.dot{fill:var(--blue2);filter:drop-shadow(0 0 6px var(--blue2))}
+.spk{stroke:var(--blue2);stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round;opacity:.8}
+.hub b{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(17px,2.6vw,24px);line-height:1.1;text-align:center;letter-spacing:-.01em;padding:0 10px}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;aspect-ratio:1;border-radius:50%;background:#000;border:1px solid #1d3159;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(10,75,255,.08),0 0 60px -10px var(--blue)}
+
+.pt{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;width:32%;font:600 14px/1.2 Inter,sans-serif}
+.pt em{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--blue2);background:#050d1c;color:var(--blue2);font:600 18px "Space Grotesk",sans-serif;font-style:normal;transition:transform .3s,background .3s,color .3s,box-shadow .3s}
+.pt span{background:#000;padding:2px 8px;border-radius:6px}
+.pt.act em,.pt:hover em{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;transform:scale(1.12);box-shadow:0 0 24px var(--blue2)}
+.pt.act span{color:var(--blue2)}
+.scard{border:1px solid #1d3159;border-radius:18px;padding:28px;background:linear-gradient(160deg,#0b1730,#050a14);margin-bottom:22px;box-shadow:0 20px 60px -30px var(--blue)}
+.scard small{display:block;font-weight:600;color:var(--blue2);margin-bottom:8px}
+.scard h3{font-size:28px;margin-bottom:12px}
+.scard p{margin:0;color:var(--mute);font-size:17px}
+.bars{display:flex;gap:6px;margin-bottom:22px}
+.bars i{height:4px;flex:1;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.bars i.on::after{content:"";position:absolute;inset:0;background:var(--blue2);animation:fill 4s linear forwards}
+.bars i.done{background:var(--blue2)}
+.paused .bars i.on::after{animation:none;transform:none}
+@keyframes fill{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+/* relatório */
+.dash{margin:44px 0 0;border-radius:20px;overflow:hidden;border:1px solid #1d3159;box-shadow:0 40px 120px -40px var(--blue)}
+.dash img{display:block;width:100%;height:auto}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:48px}
+.three{list-style:none;padding:0;margin:0;counter-reset:q}
+.three li{counter-increment:q;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--line);font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:22px;line-height:1.25}
+.three li::before{content:"0" counter(q);font-size:15px;color:var(--blue2);font-weight:600}
+.who{margin-top:56px;padding:32px;border-radius:20px;background:var(--surf);border:1px solid var(--line);display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:start}
+.ph{aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#0b1730,#03060d);border:1px solid #1d3159;display:grid;place-items:center;font-size:12px;color:#6f7f9a;text-align:center;padding:10px}
+.checks{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--mute)}
+.checks li::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:3px}
+.checks li.x::before{background:#1a2740 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' fill='none' stroke='%2329A3FF' stroke-width='2.2'/%3E%3C/svg%3E") center/12px no-repeat}
+/* faq */
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:56px;align-items:start}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 44px 20px 0;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:19px;position:relative;transition:color .2s}
+summary:hover{color:var(--blue2)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;border-right:2px solid var(--blue2);border-bottom:2px solid var(--blue2);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{color:var(--mute);padding-bottom:10px;font-size:17px}
+/* fechamento */
+.close{text-align:center;overflow:hidden;background:radial-gradient(700px 400px at 50% 110%,rgba(10,75,255,.45),transparent 70%),#000}
+.close .lbl{justify-content:center}
+.close .lead{margin:20px auto 32px}
+footer{border-top:1px solid;border-image:linear-gradient(90deg,transparent,rgba(41,163,255,.35),transparent) 1;padding-block:28px;color:#7f8ca3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+footer a{color:#c9d2e0}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px}.links a,.links button{color:#c9d2e0;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.links a:hover,.links button:hover{color:var(--blue2)}
+.ig{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);color:#fff;transition:border-color .25s,color .25s,transform .25s}.ig:hover{border-color:var(--blue2);color:var(--blue2);transform:translateY(-2px)}
+.indep{flex-basis:100%;font-size:13px}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:45;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 22px 0 18px;border-radius:30px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 14px 34px -8px rgba(10,75,255,.8);transition:transform .25s,box-shadow .25s}
+.fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 44px -8px var(--blue2)}
+.fab::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--blue2);animation:ping 2.4s ease-out infinite;pointer-events:none}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@media(max-width:600px){.fab{width:60px;padding:0;justify-content:center}.fab span{display:none}}/* pulso dos botões */
+@keyframes pulse-soft{0%{box-shadow:0 10px 30px -10px var(--blue),0 0 0 0 rgba(41,163,255,.35)}80%{box-shadow:0 10px 30px -10px var(--blue),0 0 0 10px rgba(41,163,255,0)}100%{box-shadow:0 10px 30px -10px var(--blue),0 0 0 0 rgba(41,163,255,0)}}
+@keyframes pulse{0%{scale:1;box-shadow:0 10px 30px -10px var(--blue),0 0 0 0 rgba(41,163,255,.8)}40%{scale:1.07}70%{box-shadow:0 10px 30px -10px var(--blue),0 0 0 20px rgba(41,163,255,0)}100%{scale:1;box-shadow:0 10px 30px -10px var(--blue),0 0 0 0 rgba(41,163,255,0)}}
+.cta{animation:pulse-soft 3.4s ease-in-out infinite}
+.fab{animation:pulse 1.8s ease-out infinite .5s}
+.cta:hover,.fab:hover{animation-play-state:paused}
+body.editing .cta{animation:none}/* edição */
+.edit{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;flex-wrap:wrap;gap:8px}
+.edit button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #1d3159;background:rgba(5,10,20,.92);color:#fff;cursor:pointer;backdrop-filter:blur(8px)}
+.edit button:hover{border-color:var(--blue2)}
+.edit button.on{background:var(--blue);border-color:var(--blue)}
+.edit .more{display:none}
+.est{align-self:center;font-size:13px;color:#9fd4ff;background:rgba(5,10,20,.92);padding:6px 10px;border-radius:8px;max-width:320px}
+.est:empty{display:none}
+body.editing .edit .more{display:inline-block}
+.pend{display:none;margin:8px 0;padding:6px 12px;border:1px dashed var(--blue2);border-radius:8px;background:rgba(41,163,255,.08);color:#9fd4ff;font-size:13px;font-weight:600}
+body.editing .pend{display:inline-block}
+body.editing [data-e]{outline:1px dashed var(--blue2);outline-offset:3px;border-radius:2px;cursor:text}
+dialog{max-width:min(720px,92vw);width:100%;border:1px solid #1d3159;border-radius:14px;background:var(--bg2);color:var(--ink);padding:22px}
+dialog::backdrop{background:#000a}
+dialog textarea{width:100%;height:50vh;font:14px/1.5 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:#000;color:#fff}
+dialog .row{display:flex;justify-content:flex-end;margin-top:12px}
+dialog button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+@media(max-width:900px){.nav nav{display:none}.hgrid,.fear,.cyc,.rgrid,.fgrid{grid-template-columns:minmax(0,1fr);gap:36px}.photo{max-height:420px;aspect-ratio:4/3}}
+@media(max-width:600px){.navcta span{display:none}.stg{padding:12px 16%;min-height:76px}.stg em{left:7%;font-size:12px}.stg small{font-size:13px}.who{grid-template-columns:minmax(0,1fr);padding:22px}.ph{width:96px}.checks{grid-template-columns:minmax(0,1fr)}.three li{font-size:19px}.pt span{font-size:12px}.pt em{width:46px;height:46px}.cta{font-size:16px;padding:0 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cta{animation:pulse-soft 3.4s ease-in-out infinite!important}.fab{animation:pulse 1.8s ease-out infinite .5s!important}.bars i,.bars b,.bars span{transition:all 4s linear!important}body.editing .cta{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#topo" aria-label="Melo Ads, início"></a>
+</div></header>
+
+<main id="topo">
+<!-- 1 HERO -->
+<section class="sec hero"><div class="wrap hgrid">
+  <div class="hcen">
+    <span class="lbl rv" data-e>Anúncio no Google, com acompanhamento</span>
+    <h1 id="h1" data-e>Como você vai saber se o anúncio deu resultado?</h1>
+    <p class="lead rv" data-e>Eu cuido do seu anúncio e do seu perfil no Google e meço quem liga e quem chama no WhatsApp. Toda semana você vê quantos contatos vieram e quanto custou cada um.</p>
+    <div class="rv"><a class="cta wa" href="#"><span data-e>Quero conversar sobre o meu negócio</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="micro" data-e></p></div>
+    <span class="pend">Pendente: a conversa é gratuita? Se for, acrescentar “sem custo” aqui.</span>
+  </div>
+</div></section>
+
+<!-- 2 SERVIÇOS -->
+<section class="sec alt" id="servicos"><div class="wrap">
+  <div class="fhead">
+    <span class="lbl rv" data-e>O que eu faço</span>
+    <h2 class="rv" data-e>Cuido de toda a jornada, da busca ao contato</h2>
+  </div>
+  <div class="plat rv">
+    <p data-e>Plataformas oficiais que trabalhamos</p>
+    <div class="logos">
+      <img src="logo-gads.webp" alt="Google Ads" class="lg-ads" width="40" height="50">
+      <img src="logo-gmb.webp" alt="Perfil da Empresa no Google" class="lg-gmb" width="51" height="50">
+      <img src="logo-meta.webp" alt="Meta" class="lg-meta" width="234" height="50">
+    </div>
+  </div>
+  <div class="fun">    <div class="stg" style="--w:100%"><em>01</em><b data-e>Aparecer</b><small data-e>Na busca e no mapa</small></div>
+    <div class="stg" style="--w:90%"><em>02</em><b data-e>Atrair</b><small data-e>Quem já está procurando</small></div>
+    <div class="stg" style="--w:81%"><em>03</em><b data-e>Convencer</b><small data-e>Perfil que passa confiança</small></div>
+    <div class="stg" style="--w:73%"><em>04</em><b data-e>Medição</b><small data-e>Ligação e WhatsApp</small></div>
+    <div class="stg" style="--w:66%"><em>05</em><b data-e>Medir</b><small data-e>O que trouxe contato</small></div>
+  </div>
+</div></section>
+
+<!-- 3 O MEDO -->
+<section class="sec"><div class="wrap fear">
+  <div>
+    <span class="lbl rv" data-e>A dúvida que trava</span>
+    <h2 class="rv" data-e>O dinheiro sai, mas o resultado ninguém mostra</h2>
+    <p class="quote rv" data-e>Um dos maiores medos que vejo em quem tem negócio, quando o assunto é anúncio, é não ter clareza se está dando resultado.</p>
+    <span class="pend">Pendente: você ouve mesmo esse medo? Se não, trocar “que vejo” por “comum”.</span>
+  </div>
+  <div class="body">
+    <p class="rv" data-e>Faz sentido. O dinheiro sai, o relatório vem cheio de siglas, quando vem, e a pergunta continua: isso trouxe alguém?</p>
+    <p class="rv" data-e>Sem essa resposta, quem nunca anunciou vai adiando e segue dependendo de indicação. Quem já anunciou para, ou continua pagando no palpite.</p>
+    <p class="punch rv" data-e>O problema não é ter essa dúvida. É anunciar sem medir o que importa.</p>
+  </div>
+</div></section>
+
+<!-- 4 COMO FUNCIONA -->
+<section class="sec alt" id="como-funciona"><div class="wrap">
+  <span class="lbl rv" data-e>Como funciona</span>
+  <h2 class="rv" data-e>Do diagnóstico à escala, você sabe o que está acontecendo</h2>
+  <div class="cyc">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle class="orbit" cx="200" cy="200" r="140"/>
+        <path class="arc" d="M228 62 A140 140 0 0 1 338 172"/>
+        <path class="arc" d="M338 228 A140 140 0 0 1 228 338"/>
+        <path class="arc" d="M172 338 A140 140 0 0 1 62 228"/>
+        <path class="arc" d="M62 172 A140 140 0 0 1 172 62"/>
+        <path class="spk" d="M200 128V90"/><path class="spk" d="M272 200H310"/><path class="spk" d="M200 272V310"/><path class="spk" d="M128 200H90"/>
+        <circle class="dot" id="dot" r="5" cx="200" cy="60"/>
+      </svg>
+      <div class="hub"><b data-e>Mateus Melo</b></div>
+      <button class="pt act" style="left:50%;top:15%" data-s="0" type="button"><em>1</em><span data-e>Diagnóstico</span></button>
+      <button class="pt" style="left:85%;top:50%" data-s="1" type="button"><em>2</em><span data-e>Estruturação</span></button>
+      <button class="pt" style="left:50%;top:85%" data-s="2" type="button"><em>3</em><span data-e>Criação e otimização</span></button>
+      <button class="pt" style="left:15%;top:50%" data-s="3" type="button"><em>4</em><span data-e>Escala</span></button>
+    </div>
+    <div id="cards">
+      <div class="bars"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="scard"><small>Etapa 1</small><h3 data-e>Diagnóstico</h3><p data-e>Primeiro, entendo o seu negócio: o que você vende, para quem e aonde quer chegar. Depois, procuro o que pode estar fazendo você perder vendas.</p></div>
+      <div class="scard" hidden><small>Etapa 2</small><h3 data-e>Estruturação</h3><p data-e>Arrumo o que pode estar afastando clientes no Google, ligo a medição e monto a estratégia para o seu negócio: quais buscas, qual região e qual plano.</p></div>
+      <div class="scard" hidden><small>Etapa 3</small><h3 data-e>Criação e otimização</h3><p data-e>Os anúncios entram no ar para quem já procura o seu serviço, na região que você atende e com teto de gasto. Depois, ajusto o que não traz contato.</p></div>
+      <div class="scard" hidden><small>Etapa 4</small><h3 data-e>Escala</h3><p data-e>Com o custo por contato estável, avaliamos juntos se vale investir mais. A verba só sobe se você concordar, e o ciclo recomeça.</p></div>
+      <a class="cta wa" href="#"><span data-e>Quero conversar sobre o meu negócio</span></a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5 RELATÓRIO -->
+<section class="sec" id="relatorio"><div class="wrap">
+  <span class="lbl rv" data-e>Seu dashboard</span>
+  <h2 class="rv" data-e>Sem dúvida sobre o resultado: está tudo na tela</h2>
+  <figure class="dash" id="dash"><img src="dashboard.webp" srcset="dashboard-1000.webp 1000w, dashboard.webp 2000w" sizes="(max-width: 1180px) 92vw, 1100px" width="2000" height="1500" alt="Print do dashboard de relatório Melo Ads no computador e no celular, com dados ilustrativos" loading="lazy"></figure>
+  <span class="pend" style="margin-top:24px">Pendente: resumo do que o cliente recebe (texto que você vai mandar) entra aqui, abaixo do print.</span>
+</div></section>
+
+<!-- 6 DÚVIDAS -->
+<section class="sec alt" id="duvidas"><div class="wrap fgrid">
+  <div>
+    <span class="lbl rv" data-e>FAQ</span>
+    <h2 class="rv" data-e>Os medos mais comuns antes de anunciar</h2>
+  </div>
+  <div>
+<details class="rv" open><summary data-e>E se o anúncio não trouxer resultado?</summary><p data-e>Esse é o medo de quase todo mundo que pensa em anunciar, e ele faz sentido. O problema nunca foi anunciar, e sim pagar meses sem saber o que está acontecendo. Aqui você vê toda semana quantos contatos chegaram e quanto custou cada um. O que não funciona é cortado cedo, antes de virar prejuízo.</p></details>
+    <details class="rv"><summary data-e>E se eu nunca tiver anunciado e não souber por onde começar?</summary><p data-e>Não tem problema nenhum: quem nunca anunciou não carrega vícios de campanhas mal feitas. Você não precisa saber por onde começar, porque essa parte é minha. O que importa é ter um serviço que as pessoas já procuram no Google. Se não for o seu caso, eu digo antes de você gastar.</p></details>
+    <details class="rv"><summary data-e>E se eu já anunciei, mas não tive resultados?</summary><p data-e>A culpa não foi sua, e é bem provável que o anúncio nem tenha tido uma chance justa. Na maioria das vezes, faltou medir o que importava ou a verba foi para buscas de quem não ia comprar. Aqui a medição fica pronta antes da campanha, e cada busca precisa provar que traz contato para continuar.</p></details>
+    <details class="rv"><summary data-e>E se não funcionar para mim?</summary><p data-e>É uma dúvida honesta, porque cada negócio tem seu público e sua região. O jeito de trabalhar é o mesmo, mas a estratégia é montada para o seu caso: quais buscas, onde aparecer e o que faz o seu cliente chamar. Se o Google não fizer sentido para o seu negócio, eu digo isso com franqueza na primeira conversa.</p></details>
+    <details class="rv"><summary data-e>E se eu não entender nada de anúncio?</summary><p data-e>Você não precisa entender, assim como não precisa saber de motor para dirigir um carro. A parte técnica fica comigo, e para você chega só o que importa: quantos contatos vieram, quanto custaram e o próximo passo. E qualquer dúvida você pergunta direto para mim, sem vergonha e sem sigla.</p></details>
+    <details class="rv"><summary data-e>E se for mais um golpe &ldquo;em nome do Google&rdquo;?</summary><p data-e>Desconfiar é o certo, porque esse golpe existe e engana muita gente. Meu serviço é independente, e eu não falo nem cobro em nome do Google. A verba do anúncio sai do seu cartão direto para o Google e nunca passa pela minha mão. Você sabe exatamente para onde vai cada real.</p></details>
+    <details class="rv"><summary data-e>E se você mudar a campanha sem me avisar?</summary><p data-e>Você tem razão em querer saber, afinal o dinheiro é seu. Toda mudança aparece no relatório da semana, com o que mudou e por quê. Ajustes pequenos fazem parte do trabalho, mas nada que mexa na sua verba acontece sem o seu aval.</p></details>
+    <details class="rv"><summary data-e>E se um dia eu quiser parar? Perco tudo?</summary><p data-e>Não, e essa é uma regra desde o primeiro dia. A conta de anúncios fica no seu nome, não no meu. Se você decidir parar, leva a conta com todo o histórico de campanhas e pode continuar com quem quiser. Você fica comigo pelo resultado, não por estar preso.</p></details>
+  </div>
+</div></section>
+
+<!-- 7 CONTATO -->
+<section class="sec close"><div class="wrap" style="max-width:820px">
+  <span class="lbl rv" data-e>Próximo passo</span>
+  <h2 class="rv" data-e>Anuncie sabendo o que volta</h2>
+  <p class="lead rv" data-e>Chega de pagar e ficar na dúvida. Me conte o que você vende, e eu mostro como você vai acompanhar, toda semana, cada contato que o anúncio trouxer.</p>
+  <div class="rv"><a class="cta wa" href="#"><span data-e>Quero conversar sobre o meu negócio</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <p class="micro" data-e></p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><span data-e>Mateus Melo</span> · WhatsApp <a class="wa" href="#">(11) 91993-8701</a></span>
+  <nav class="links" aria-label="Políticas"><a href="privacidade.html">Política de Privacidade</a><a href="cookies.html">Política de Cookies</a><a href="termos.html">Termos de Uso</a><button type="button" data-cookie-prefs>Preferências de cookies</button></nav>
+  <a class="ig" href="https://www.instagram.com/mateusmeloads/" target="_blank" rel="noopener" aria-label="Instagram @mateusmeloads"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+  <span class="indep" data-e>Serviço independente, sem vínculo com o Google.</span>
+</div></footer>
+
+<a class="fab wa" href="#" aria-label="Conversar no WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span>Fale comigo</span></a>
+
+
+<script src="assets/consent.js"></script>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/split-type.min.js"></script>
+<script id="app">
+{
+const WA='https://wa.me/5511919938701?text=Ol%C3%A1%2C%20Mateus.%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20o%20meu%20neg%C3%B3cio.';
+document.querySelectorAll('a.wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener'});
+
+let split=null;const on=false;
+
+/* ciclo */
+const pts=[...document.querySelectorAll('.pt')],cards=[...document.querySelectorAll('.scard')],bars=[...document.querySelectorAll('.bars i')];
+let cur=0,timer=null;
+const show=i=>{cur=i;pts.forEach((p,j)=>p.classList.toggle('act',j===i));cards.forEach((c,j)=>c.hidden=j!==i);bars.forEach((b,j)=>{b.classList.remove('on','done');if(j<i)b.classList.add('done')});void bars[i].offsetWidth;bars[i].classList.add('on');if(window.gsap&&!reduce){gsap.fromTo(cards[i],{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.45,ease:'power2.out'})}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stopAuto=()=>{clearInterval(timer);timer=null;document.getElementById('cards').classList.add('paused')};
+const startAuto=()=>{if(timer||on)return;document.getElementById('cards').classList.remove('paused');timer=setInterval(()=>show((cur+1)%4),4000)};
+pts.forEach((p,i)=>{p.addEventListener('mouseenter',()=>{stopAuto();show(i)});p.addEventListener('focus',()=>{stopAuto();show(i)});p.addEventListener('click',()=>{stopAuto();show(i)})});
+
+/* bolinha girando na órbita: roda sempre, com ou sem bibliotecas */
+{const dot=document.getElementById('dot');const t0=performance.now();const spin=t=>{const a=(-90+((t-t0)/12000)*360)*Math.PI/180;dot.setAttribute('cx',200+140*Math.cos(a));dot.setAttribute('cy',200+140*Math.sin(a));requestAnimationFrame(spin)};requestAnimationFrame(spin)}
+/* nav */
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('scr',scrollY>10);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* animações */
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({duration:1.1,smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(on)return;const id=a.getAttribute('href');const t=id.length>1&&document.querySelector(id);if(t){e.preventDefault();lenis.scrollTo(t,{offset:-80})}}));
+  }
+  /* título do hero palavra por palavra */
+  if(window.SplitType){split=new SplitType('#h1',{types:'words'});gsap.from(split.words,{yPercent:110,opacity:0,duration:.8,ease:'power3.out',stagger:.06,delay:.1})}
+  gsap.from('.hero .rv',{y:24,opacity:0,duration:.8,ease:'power2.out',stagger:.12,delay:.35});
+  /* revelar ao rolar */
+  ScrollTrigger.batch('main section:not(.hero) .rv',{start:'top 88%',once:true,onEnter:b=>gsap.from(b,{y:28,opacity:0,duration:.7,ease:'power2.out',stagger:.08})});
+  /* funil descendo etapa por etapa */
+  const tl=gsap.timeline({scrollTrigger:{trigger:'.fun',start:'top 78%',once:true}});
+  tl.from('.stg',{y:-30,opacity:0,scaleX:.85,duration:.55,ease:'back.out(1.6)',stagger:.16})
+;
+  /* ciclo: arcos se desenham, ponto percorre a órbita */
+  const arcs=[...document.querySelectorAll('.arc')];
+  arcs.forEach(a=>{const L=a.getTotalLength();a.style.strokeDasharray=L;a.style.strokeDashoffset=L});
+  gsap.timeline({scrollTrigger:{trigger:'#ring',start:'top 75%',once:true,onEnter:startAuto}})
+    .from('.hub',{scale:.6,opacity:0,duration:.6,ease:'back.out(1.7)'})
+    .from('.spk',{opacity:0,duration:.4,stagger:.1},'-=.2')
+    .to(arcs,{strokeDashoffset:0,duration:.5,ease:'none',stagger:.35})
+    .from('.pt',{scale:0,opacity:0,duration:.4,ease:'back.out(2)',stagger:.35},'<')
+    .from('#cards',{opacity:0,x:30,duration:.6},'-=.6');
+
+  /* print do dashboard abre ao rolar */
+  gsap.fromTo('#dash',{scale:.9,rotateX:12,transformPerspective:1200,opacity:.4},{scale:1,rotateX:0,opacity:1,ease:'none',scrollTrigger:{trigger:'#dash',start:'top 95%',end:'top 35%',scrub:true}});
+}else{
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){startAuto();io.disconnect()}});io.observe(document.getElementById('ring'));
+}
+}
+</script>
+</body>
+</html>
