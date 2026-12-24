@@ -1,6 +1,6 @@
 /* Aviso de cookies (LGPD + guia da ANPD): aceitar, recusar e configurar com o mesmo destaque;
    medição desligada por padrão; a escolha fica guardada 12 meses e pode ser mudada pelo rodapé.
-   Para ligar Google Ads ou Meta no futuro: carregue a tag só dentro de onConsent, quando c.medicao for true. */
+   O Google Tag Manager (gtm.js) só carrega dentro de onConsent, quando c.medicao for true. */
 (function () {
   var KEY = 'meloads-cookies', DAYS = 365, mem = null;
   function read() {
