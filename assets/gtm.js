@@ -41,7 +41,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || !loaded) return;
-    var ev = /^https:\/\/wa\.me\//.test(a.href) ? 'whatsapp_click' : /^https:\/\/www\.instagram\.com\//.test(a.href) ? 'instagram_click' : '';
+    var ev = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(a.href) ? 'whatsapp_click' : /^https:\/\/www\.instagram\.com\//.test(a.href) ? 'instagram_click' : '';
     if (!ev) return;
     var sec = a.closest('section[id]');
     dl.push({ event: ev, local_clique: a.classList.contains('fab') ? 'botao_flutuante' : a.closest('footer') ? 'rodape' : sec ? sec.id : 'pagina' });
